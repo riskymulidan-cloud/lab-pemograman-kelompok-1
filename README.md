@@ -29,7 +29,7 @@ Monorepo tugas kelompok Lab Pemrograman. Enam anggota membuat lima website bisni
 
 | Dokumentasi | Penanggung jawab |
 |-------------|------------------|
-| Riset 30 ide dan penyaringan 5 bisnis (`01-riset/`) | Risky Mulidan |
+| Ringkasan 5 bisnis SaaS terpilih, alur pembayaran, iklan, dan insight (`01-riset/`) | Risky Mulidan |
 | [DOKUMENTASI LAIN] | [NAMA] |
 
 ## Alur Git
