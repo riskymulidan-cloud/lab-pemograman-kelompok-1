@@ -23,6 +23,29 @@ const NAV_LINKS = [
   { href: "custom.html",     label: "Menu Custom" }
 ];
 
+/* ---------- UTM dari link iklan ----------
+   Link iklan memakai parameter utm_*, misalnya
+   ?utm_source=instagram&utm_medium=story&utm_campaign=piringkos_launch
+   Parameter disimpan di sessionStorage supaya tetap terbaca
+   walaupun pengunjung pindah halaman. */
+const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+
+function simpanUtm() {
+  const q = new URLSearchParams(location.search);
+  const utm = {};
+  UTM_KEYS.forEach((k) => { if (q.get(k)) utm[k] = q.get(k); });
+  if (!Object.keys(utm).length) return;
+  utm.landing = location.pathname.split("/").pop() || "index.html";
+  utm.waktu = new Date().toISOString();
+  try { sessionStorage.setItem("pk_utm", JSON.stringify(utm)); } catch (e) { /* storage diblokir */ }
+}
+
+function bacaUtm() {
+  try { return JSON.parse(sessionStorage.getItem("pk_utm")) || null; } catch (e) { return null; }
+}
+
+simpanUtm();
+
 /* ---------- Fungsi bantu ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
