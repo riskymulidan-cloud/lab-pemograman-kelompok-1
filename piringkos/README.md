@@ -4,8 +4,8 @@ Website SaaS resep dan menu diet sehat untuk anak kos: resep gratis, kalkulator 
 
 - **Pemilik:** Qonita Iffatul I (qonitaiffah)
 - **Pasangan (reviewer):** Shaula Putri (shaulaputri-tech)
-- **Link live:** https://piringkos.netlify.app
-- **Link iklan:** https://piringkos.netlify.app/?utm_source=instagram&utm_medium=story&utm_campaign=piringkos_launch&utm_content=story_1
+- **Link live:** https://piringkos.qonitaiffah123.workers.dev (Cloudflare, sesuai rekomendasi dosen; versi lama: https://piringkos.netlify.app)
+- **Link iklan:** https://piringkos.qonitaiffah123.workers.dev/?utm_source=instagram&utm_medium=story&utm_campaign=piringkos_launch&utm_content=story_1
 - **Status:** Dikerjakan
 
 ## Deskripsi
@@ -85,8 +85,8 @@ Ringkasan hasil ini dikirim ke Risky untuk tabel insight kelompok (`01-riset/5-b
 
 | Penempatan | Link |
 |------------|------|
-| Stiker link di Story | https://piringkos.netlify.app/?utm_source=instagram&utm_medium=story&utm_campaign=piringkos_launch&utm_content=story_1 |
-| Link di bio Instagram | https://piringkos.netlify.app/?utm_source=instagram&utm_medium=bio&utm_campaign=piringkos_launch&utm_content=bio_link |
+| Stiker link di Story | https://piringkos.qonitaiffah123.workers.dev/?utm_source=instagram&utm_medium=story&utm_campaign=piringkos_launch&utm_content=story_1 |
+| Link di bio Instagram | https://piringkos.qonitaiffah123.workers.dev/?utm_source=instagram&utm_medium=bio&utm_campaign=piringkos_launch&utm_content=bio_link |
 
 Arti parameter: `utm_source` = platform, `utm_medium` = jenis penempatan, `utm_campaign` = nama kampanye, `utm_content` = versi konten. Pengunjung dari link ini otomatis tercatat sumbernya di GA4 dan di setiap pesan WhatsApp yang mereka kirim.
 
@@ -117,9 +117,11 @@ piringkos/
 - Beranda dan kalkulator menautkan ke `resep.html?diet=<id>` (`seimbang`, `defisit`, `lowcarb`, `protein`, `vegetarian`). Baca parameter itu dengan `getParam("diet")` untuk membuka gaya diet yang dipilih.
 - Ikon gaya diet: `icon(d.ikon)`.
 
-## Menjalankan
+## Menjalankan dan hosting
 
-Tidak perlu instalasi. Buka `index.html` di browser, atau deploy folder `piringkos/` ke Netlify.
+Tidak perlu instalasi. Buka `index.html` di browser.
+
+Website live di-host di **Cloudflare Workers & Pages** (static assets): Dashboard Cloudflare → **Create app** → seret folder `piringkos/` ke kotak *Drop a folder, or a zip* → **Deploy**. Untuk memperbarui: buka project `piringkos` → **New deployment** → upload ulang folder `piringkos/`.
 
 ## Pengembang
 
