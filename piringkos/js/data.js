@@ -12,8 +12,8 @@
 
 const PAKET = {
   hari1:   { nama: "Menu Siap 1 Hari",   harga: 5000,  satuan: "hari" },
-  minggu1: { nama: "Menu Siap 1 Minggu", harga: 12000, satuan: "minggu" },
-  minggu4: { nama: "Menu Siap 4 Minggu", harga: 40000, satuan: "4 minggu" },
+  minggu1: { nama: "Langganan Mingguan", harga: 12000, satuan: "minggu" },
+  minggu4: { nama: "Langganan 4 Minggu", harga: 40000, satuan: "4 minggu" },
   custom:  { nama: "Menu Custom",        harga: 12000, satuan: "minggu" }
 };
 
