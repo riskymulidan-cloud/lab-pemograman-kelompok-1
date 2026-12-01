@@ -80,7 +80,7 @@ function renderNavbar() {
       <button class="burger" id="burger" type="button" aria-label="Buka menu" aria-expanded="false">${icon("menu")}</button>
       <nav class="nav-links" id="navLinks">
         ${NAV_LINKS.map((l) => `<a href="${l.href}" class="${l.href === page ? "active" : ""}">${l.label}</a>`).join("")}
-        <a href="paket.html" class="btn btn-primary nav-cta">Pilih Paket</a>
+        <a href="paket.html" class="btn btn-primary nav-cta" data-track="nav_pilih_paket">Pilih Paket</a>
       </nav>
     </div>`;
 
@@ -126,6 +126,14 @@ function renderWaFloat() {
   a.innerHTML = `${icon("whatsapp")} Konsultasi`;
   document.body.appendChild(a);
 }
+
+/* ---------- Muat pelacakan klik (js/tracking.js) di semua halaman ---------- */
+(function muatPelacakan() {
+  const s = document.createElement("script");
+  s.src = "js/tracking.js";
+  s.defer = true;
+  document.head.appendChild(s);
+})();
 
 document.addEventListener("DOMContentLoaded", () => {
   renderNavbar();
