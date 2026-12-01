@@ -19,7 +19,19 @@ Piring Kos membantu mahasiswa dan anak kos makan sehat dengan budget tipis dan a
 | `custom.html` | Form Menu Custom yang dikirim ke WhatsApp | Qonita |
 | `resep.html` | 25 resep gratis per gaya diet | Shaula |
 
-Paket: Menu Siap 1 Hari Rp5.000, 1 Minggu Rp12.000, 4 Minggu Rp40.000, dan Menu Custom Rp12.000/minggu. Pembayaran di website masih berupa simulasi; pesanan sungguhan lewat WhatsApp. Harga bahan dan kalori resep adalah perkiraan.
+## Model pendapatan (SaaS)
+
+Piring Kos dijual **tanpa produk fisik**: yang dibeli pelanggan adalah menu digital (PDF menu 7 hari, daftar belanja, dan tips). Modelnya **freemium + langganan**.
+
+| Lapisan | Produk | Harga | Jenis |
+|---------|--------|-------|-------|
+| Gratis | 25 resep, kalkulator BMI dan kalori | Rp0 | Pemancing (akuisisi pengguna) |
+| Sekali beli | Menu Siap 1 Hari | Rp5.000 | Coba dulu sebelum langganan |
+| Langganan | Menu Siap Mingguan | Rp12.000 / minggu | Pendapatan utama, berulang tiap minggu |
+| Langganan | Menu Siap 4 Minggu | Rp40.000 / 4 minggu | Paket bulanan, hemat Rp8.000 |
+| Layanan tambahan | Menu Custom | Rp12.000 / minggu | Disusun sesuai budget, alat masak, dan pantangan |
+
+Alurnya: pengguna datang dari iklan → mencoba resep dan kalkulator gratis → membeli Menu 1 Hari → berlangganan mingguan atau bulanan. Langganan diperpanjang lewat WhatsApp (tidak ada potongan otomatis). Harga bahan dan kalori resep adalah perkiraan.
 
 ## Struktur folder
 
