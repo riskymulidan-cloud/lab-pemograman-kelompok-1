@@ -50,7 +50,17 @@ simpanUtm();
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const rupiah = (n) => "Rp" + Math.round(n).toLocaleString("id-ID");
-const waLink = (text) => `https://wa.me/${SITE.waNumber}?text=${encodeURIComponent(text)}`;
+/* Sumber iklan (dari UTM) ikut ditulis di pesan WhatsApp,
+   supaya pesanan bisa dihitung per iklan */
+function sumberIklan() {
+  const u = bacaUtm();
+  return u ? [u.utm_source, u.utm_medium, u.utm_campaign, u.utm_content].filter(Boolean).join(" / ") : "";
+}
+const waLink = (text) => {
+  const sumber = sumberIklan();
+  const pesan = sumber ? `${text}\n\n(Sumber: ${sumber})` : text;
+  return `https://wa.me/${SITE.waNumber}?text=${encodeURIComponent(pesan)}`;
+};
 const getParam = (key) => new URLSearchParams(location.search).get(key);
 
 function currentPage() {
