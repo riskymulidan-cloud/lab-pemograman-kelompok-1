@@ -33,6 +33,25 @@ Piring Kos dijual **tanpa produk fisik**: yang dibeli pelanggan adalah menu digi
 
 Alurnya: pengguna datang dari iklan → mencoba resep dan kalkulator gratis → membeli Menu 1 Hari → berlangganan mingguan atau bulanan. Langganan diperpanjang lewat WhatsApp (tidak ada potongan otomatis). Harga bahan dan kalori resep adalah perkiraan.
 
+## Iklan online
+
+**Kanal:** Instagram Story dengan stiker link (link di Story bisa diklik, berbeda dengan postingan feed).
+
+**Konten:** `assets/iklan/ig-story-1.png` (1080×1920)
+
+**Teks pendamping (caption / teks stiker):**
+
+> Diet sehat nggak harus mahal. Coba 25 resep gratis dan hitung kebutuhan kalorimu di Piring Kos. Menu harian mulai Rp5 ribu, cukup pakai rice cooker. Klik link!
+
+**Link berparameter UTM:**
+
+| Penempatan | Link |
+|------------|------|
+| Stiker link di Story | https://piringkos.netlify.app/?utm_source=instagram&utm_medium=story&utm_campaign=piringkos_launch&utm_content=story_1 |
+| Link di bio Instagram | https://piringkos.netlify.app/?utm_source=instagram&utm_medium=bio&utm_campaign=piringkos_launch&utm_content=bio_link |
+
+Arti parameter: `utm_source` = platform, `utm_medium` = jenis penempatan, `utm_campaign` = nama kampanye, `utm_content` = versi konten. Pengunjung dari link ini otomatis tercatat sumbernya di GA4 dan di setiap pesan WhatsApp yang mereka kirim.
+
 ## Struktur folder
 
 ```
@@ -48,7 +67,8 @@ piringkos/
 │   ├── data.js         gaya diet, resep, menu 7 hari, daftar belanja, paket
 │   ├── beranda.js, resep.js, kalkulator.js, paket.js, custom.js
 └── assets/
-    └── favicon.svg
+    ├── favicon.svg
+    └── iklan/ig-story-1.png   konten iklan Instagram Story
 ```
 
 ## Catatan untuk halaman resep (Shaula)
