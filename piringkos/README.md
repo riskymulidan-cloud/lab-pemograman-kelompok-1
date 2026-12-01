@@ -1,10 +1,11 @@
 # Piring Kos
 
-Website resep dan menu diet sehat untuk anak kos: resep gratis, kalkulator BMI dan kalori, paket menu siap pakai, dan menu custom yang dipesan lewat WhatsApp.
+Website SaaS resep dan menu diet sehat untuk anak kos: resep gratis, kalkulator BMI dan kalori, langganan menu digital mingguan, dan menu custom yang dipesan lewat WhatsApp.
 
 - **Pemilik:** Qonita Iffatul I (qonitaiffah)
 - **Pasangan (reviewer):** Shaula Putri (shaulaputri-tech)
 - **Link live:** https://piringkos.netlify.app
+- **Link iklan:** https://piringkos.netlify.app/?utm_source=instagram&utm_medium=story&utm_campaign=piringkos_launch&utm_content=story_1
 - **Status:** Dikerjakan
 
 ## Deskripsi
@@ -15,7 +16,7 @@ Piring Kos membantu mahasiswa dan anak kos makan sehat dengan budget tipis dan a
 |---------|-----|------------|
 | `index.html` | Beranda: 5 gaya diet, ringkasan fitur, cara pesan, FAQ | Qonita |
 | `kalkulator.html` | Kalkulator BMI (kategori Kemenkes RI), kebutuhan kalori (Mifflin-St Jeor), protein, air minum, dan saran gaya diet | Qonita |
-| `paket.html` | 4 paket harga, preview menu, simulasi pembayaran (mode demo), menu terbuka dan daftar belanja | Qonita |
+| `paket.html` | Paket langganan, sekali beli, dan layanan tambahan; preview menu; pembayaran QRIS + upload bukti (mode demo); FAQ pembayaran | Qonita |
 | `custom.html` | Form Menu Custom yang dikirim ke WhatsApp | Qonita |
 | `resep.html` | 25 resep gratis per gaya diet | Shaula |
 
@@ -32,6 +33,43 @@ Piring Kos dijual **tanpa produk fisik**: yang dibeli pelanggan adalah menu digi
 | Layanan tambahan | Menu Custom | Rp12.000 / minggu | Disusun sesuai budget, alat masak, dan pantangan |
 
 Alurnya: pengguna datang dari iklan → mencoba resep dan kalkulator gratis → membeli Menu 1 Hari → berlangganan mingguan atau bulanan. Langganan diperpanjang lewat WhatsApp (tidak ada potongan otomatis). Harga bahan dan kalori resep adalah perkiraan.
+
+## Alur pembayaran (mode demo)
+
+Website belum memakai pembayaran sungguhan. Alurnya dibuat lengkap supaya cara kerjanya bisa didemokan:
+
+1. Pilih paket, gaya diet, dan hari (untuk paket 1 hari).
+2. Bayar dengan QRIS. QR yang tampil adalah **QR contoh** berlabel "MODE DEMO", bukan QRIS asli.
+3. Upload bukti transfer. File hanya ditampilkan di layar pengunjung, **tidak dikirim ke mana pun** (belum ada server).
+4. Verifikasi (simulasi), lalu menu terbuka dan bisa dicetak/disimpan PDF.
+
+Setiap langkah ada catatan mode demo dan tombol "Pesan Sungguhan via WhatsApp". Kode: `js/paket.js`. Rencana berikutnya: ganti dengan embed pembayaran Sumopod sesuai arahan dosen ([LINK/KODE EMBED SUMOPOD]).
+
+## Pelacakan dan UTM
+
+- `js/components.js` membaca `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` dari link iklan dan menyimpannya selama kunjungan. Sumber iklan juga ikut ditulis di setiap pesan WhatsApp, misalnya `(Sumber: instagram / story / piringkos_launch / story_1)`.
+- `js/tracking.js` (dimuat otomatis di semua halaman) mengirim event ke Google Analytics 4:
+
+| Event | Kapan |
+|-------|-------|
+| `klik_beli` | Tombol pilih paket |
+| `klik_whatsapp` | Semua link WhatsApp (pesan, konsultasi, pesanan sungguhan) |
+| `klik_cta` | Tombol lain bertanda `data-track` (hero, kalkulator, form custom, dll.) |
+| `checkout_mulai` | Lanjut ke pembayaran |
+| `checkout_upload_bukti` | Bukti transfer dikirim (demo) |
+| `checkout_selesai_demo` | Pembayaran demo selesai |
+
+GA4 aktif setelah `GA_ID` di `js/tracking.js` diisi Measurement ID asli ([GA4 MEASUREMENT ID]). Selama belum diisi, event hanya disimpan di browser (`localStorage.pk_log`) untuk uji coba.
+
+## Hasil iklan (insight)
+
+Diisi setelah iklan berjalan. Data dari GA4 (Reports → Acquisition → Traffic acquisition, filter sumber `instagram`) dan dari pesan WhatsApp yang mencantumkan sumber.
+
+| Periode | Kanal | Kunjungan | Klik beli | Klik WhatsApp | Checkout demo selesai | Pesanan WhatsApp |
+|---------|-------|-----------|-----------|---------------|------------------------|------------------|
+| [TANGGAL] | Instagram Story | [HASIL] | [HASIL] | [HASIL] | [HASIL] | [HASIL] |
+
+Ringkasan hasil ini dikirim ke Risky untuk tabel insight kelompok (`01-riset/5-bisnis-terpilih.md`).
 
 ## Iklan online
 
@@ -65,6 +103,7 @@ piringkos/
 │   ├── icons.js        ikon SVG (pengganti emoji)
 │   ├── components.js   navbar, footer, tombol WhatsApp, pengaturan situs
 │   ├── data.js         gaya diet, resep, menu 7 hari, daftar belanja, paket
+│   ├── tracking.js     pelacakan klik (GA4) dan sumber iklan
 │   ├── beranda.js, resep.js, kalkulator.js, paket.js, custom.js
 └── assets/
     ├── favicon.svg
@@ -84,5 +123,5 @@ Tidak perlu instalasi. Buka `index.html` di browser, atau deploy folder `piringk
 
 ## Pengembang
 
-- Qonita Iffatul I (qonitaiffah): kerangka, beranda, kalkulator, paket, menu custom
+- Qonita Iffatul I (qonitaiffah): kerangka, beranda, kalkulator, paket, menu custom, model pendapatan, alur pembayaran demo, pelacakan, dan iklan
 - Shaula Putri (shaulaputri-tech): halaman resep
