@@ -29,6 +29,7 @@ const ICON_PATHS = {
   close:      '<path d="M6 6l12 12M18 6L6 18"/>',
   arrow:      '<path d="M5 12h14M13 6l6 6-6 6"/>',
   menu:       '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  upload:     '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/>',
   printer:    '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/>',
   qr:         '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/>'
 };

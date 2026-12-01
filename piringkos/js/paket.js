@@ -25,11 +25,33 @@ function initPreview() {
   renderPreview();
 }
 
-/* ---------- Simulasi pembayaran (MODE DEMO) ---------- */
+/* ---------- Pembayaran QRIS + upload bukti transfer (MODE DEMO) ----------
+   Alur: 1 pilih paket → 2 bayar QRIS → 3 upload bukti → 4 verifikasi → menu terbuka.
+   QR yang tampil hanya CONTOH dan bukti transfer TIDAK dikirim ke mana pun
+   (website ini belum punya server). Pesanan sungguhan lewat WhatsApp. */
 const order = { paket: "minggu1", diet: "seimbang", hari: 1 };
+const LANGKAH = ["Paket", "Bayar", "Bukti", "Selesai"];
 
 function stepper(n) {
-  return `<div class="stepper">${[1, 2, 3].map((i) => `<span class="${i <= n ? "on" : ""}"></span>`).join("")}</div>`;
+  return `<div class="stepper">${LANGKAH.map((l, i) => `<span class="${i < n ? "on" : ""}" title="${l}"></span>`).join("")}</div>
+    <div class="stepper-label">${LANGKAH.map((l, i) => `<small class="${i < n ? "on" : ""}">${i + 1}. ${l}</small>`).join("")}</div>`;
+}
+
+const demoNote = (teks) => `<p class="demo-note">${icon("lock")} <span><b>Mode demo.</b> ${teks} Untuk pesanan sungguhan, pesan lewat WhatsApp.</span></p>`;
+
+function pesanWaSungguhan() {
+  const p = PAKET[order.paket], d = dietById(order.diet);
+  return waLink(`Halo ${SITE.nama}! Saya mau pesan ${p.nama} (${d.nama}${order.paket === "hari1" ? `, Hari ${order.hari}` : ""}) seharga ${rupiah(p.harga)}. Bagaimana cara bayarnya?`);
+}
+
+function ringkasan() {
+  const p = PAKET[order.paket], d = dietById(order.diet);
+  return `<div class="pay-summary">
+      <div><span>Paket</span><b>${p.nama}</b></div>
+      <div><span>Gaya diet</span><b>${d.nama}</b></div>
+      ${order.paket === "hari1" ? `<div><span>Hari</span><b>Hari ${order.hari}</b></div>` : ""}
+      <div><span>Total</span><b>${rupiah(p.harga)}</b></div>
+    </div>`;
 }
 
 function checkoutStep(step) {
@@ -58,38 +80,62 @@ function checkoutStep(step) {
       order.paket = $('input[name="pk"]:checked', body).value;
       order.diet = $("#ckDiet").value;
       order.hari = +$("#ckHari").value;
+      window.lacak?.("checkout_mulai", { paket: order.paket, diet: order.diet, nilai: PAKET[order.paket].harga });
       checkoutStep(2);
     });
   }
 
   if (step === 2) {
-    const p = PAKET[order.paket], d = dietById(order.diet);
-    const pesanWa = `Halo ${SITE.nama}! Saya mau pesan ${p.nama} (${d.nama}${order.paket === "hari1" ? `, Hari ${order.hari}` : ""}) seharga ${rupiah(p.harga)}. Bagaimana cara bayarnya?`;
     body.innerHTML = `
-      <h3>Pembayaran</h3>${stepper(2)}
-      <span class="badge-demo">MODE DEMO · bukan pembayaran sungguhan</span>
-      <div class="pay-summary">
-        <div><span>Paket</span><b>${p.nama}</b></div>
-        <div><span>Gaya diet</span><b>${d.nama}</b></div>
-        ${order.paket === "hari1" ? `<div><span>Hari</span><b>Hari ${order.hari}</b></div>` : ""}
-        <div><span>Total</span><b>${rupiah(p.harga)}</b></div>
-      </div>
-      <div class="qr-demo">${icon("qr")}<span>QR DEMO</span></div>
-      <p class="muted center">Ini simulasi untuk menunjukkan alur pembelian. Untuk pesanan sungguhan, pesan lewat WhatsApp.</p>
-      <button class="btn btn-primary btn-block mt" type="button" id="paid">Saya Sudah Bayar (Simulasi)</button>
-      <a class="btn btn-wa btn-block mt-s" target="_blank" rel="noopener" href="${waLink(pesanWa)}">${icon("whatsapp")} Pesan Sungguhan via WhatsApp</a>`;
-
-    $("#paid").addEventListener("click", () => {
-      body.innerHTML = `<h3>Memeriksa pembayaran…</h3>${stepper(2)}<p class="muted">Tunggu sebentar.</p>`;
-      setTimeout(() => checkoutStep(3), 1200);
-    });
+      <h3>Bayar dengan QRIS</h3>${stepper(2)}
+      ${demoNote("QR di bawah hanya contoh, jangan dipindai untuk membayar.")}
+      ${ringkasan()}
+      <div class="qr-demo">${icon("qr")}<span>QR CONTOH</span><small>MODE DEMO</small></div>
+      <ol class="pay-steps">
+        <li>Buka aplikasi e-wallet atau mobile banking.</li>
+        <li>Pindai QRIS, lalu bayar sebesar <b>${rupiah(PAKET[order.paket].harga)}</b>.</li>
+        <li>Simpan screenshot bukti transfer, lalu lanjut ke langkah berikutnya.</li>
+      </ol>
+      <button class="btn btn-primary btn-block mt" type="button" id="toUpload">Saya Sudah Transfer</button>
+      <a class="btn btn-wa btn-block mt-s" target="_blank" rel="noopener" href="${pesanWaSungguhan()}">${icon("whatsapp")} Pesan Sungguhan via WhatsApp</a>`;
+    $("#toUpload").addEventListener("click", () => checkoutStep(3));
   }
 
   if (step === 3) {
-    const d = dietById(order.diet);
     body.innerHTML = `
-      <h3>Pembayaran berhasil</h3>${stepper(3)}
-      <p>${order.paket === "hari1" ? `Menu ${d.nama} Hari ${order.hari} sudah terbuka.` : `Menu ${d.nama} 7 hari sudah terbuka, lengkap dengan daftar belanjanya.`}</p>
+      <h3>Upload bukti transfer</h3>${stepper(3)}
+      ${demoNote("Bukti transfer hanya ditampilkan di layarmu dan tidak dikirim ke mana pun.")}
+      <label class="upload-box" for="buktiTf">
+        <input type="file" id="buktiTf" accept="image/*,application/pdf">
+        <span id="uploadText">${icon("upload")} <b>Pilih file bukti transfer</b><small>JPG, PNG, atau PDF</small></span>
+        <img id="buktiPreview" alt="Pratinjau bukti transfer" hidden>
+      </label>
+      <button class="btn btn-primary btn-block mt" type="button" id="kirimBukti" disabled>Kirim Bukti Transfer</button>
+      <button class="btn btn-ghost btn-block mt-s" type="button" id="backToPay">Kembali ke QRIS</button>`;
+
+    $("#buktiTf").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      $("#uploadText").innerHTML = `${icon("check")} <b>${file.name}</b><small>${Math.ceil(file.size / 1024)} KB · siap dikirim</small>`;
+      const img = $("#buktiPreview");
+      if (file.type.startsWith("image/")) { img.src = URL.createObjectURL(file); img.hidden = false; } else { img.hidden = true; }
+      $("#kirimBukti").disabled = false;
+    });
+    $("#backToPay").addEventListener("click", () => checkoutStep(2));
+    $("#kirimBukti").addEventListener("click", () => {
+      window.lacak?.("checkout_upload_bukti", { paket: order.paket, nilai: PAKET[order.paket].harga });
+      body.innerHTML = `<h3>Memverifikasi pembayaran…</h3>${stepper(3)}<div class="spinner"></div><p class="muted center">Mengecek bukti transfer (simulasi).</p>`;
+      setTimeout(() => checkoutStep(4), 1600);
+    });
+  }
+
+  if (step === 4) {
+    const d = dietById(order.diet);
+    window.lacak?.("checkout_selesai_demo", { paket: order.paket, diet: order.diet, nilai: PAKET[order.paket].harga });
+    body.innerHTML = `
+      <h3>Pembayaran terverifikasi</h3>${stepper(4)}
+      <span class="badge-demo">Simulasi</span>
+      <p class="mt-s">${order.paket === "hari1" ? `Menu ${d.nama} Hari ${order.hari} sudah terbuka.` : `Menu ${d.nama} 7 hari sudah terbuka, lengkap dengan daftar belanjanya.`}</p>
       <button class="btn btn-primary btn-block mt" type="button" id="seeMenu">Lihat Menu Saya</button>`;
     $("#seeMenu").addEventListener("click", () => { tutupModal(); bukaMenu(); });
   }
